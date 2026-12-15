@@ -1,0 +1,512 @@
+<!-- ===================== GAMING TOOLS — PANNEAU INTÉGRÉ ===================== -->
+<button id="gt-launcher" title="Gaming Tools (Ctrl+Shift+G)" aria-label="Ouvrir Gaming Tools">
+    🎮
+    <span class="gt-launcher-hint">Gaming Tools — Ctrl+Shift+G</span>
+</button>
+
+<div id="gt-backdrop"></div>
+
+<div id="gt-panel" role="dialog" aria-label="Gaming Tools Suite">
+    <aside class="gt-sidebar">
+        <div class="gt-brand">
+            <span class="gt-brand-icon">👻</span>
+            <span>Gaming Tools<small>Suite intégrée</small></span>
+        </div>
+
+        <div class="gt-nav-item active" data-target="gt-dashboard">
+            <span class="gt-nav-icon">📊</span><span>Dashboard</span>
+        </div>
+        <div class="gt-nav-item" data-target="gt-gametools">
+            <span class="gt-nav-icon">🎮</span><span>Outils Jeu</span>
+        </div>
+        <div class="gt-nav-item" data-target="gt-rankings">
+            <span class="gt-nav-icon">🏆</span><span>Classements</span>
+        </div>
+        <div class="gt-nav-item" data-target="gt-style">
+            <span class="gt-nav-icon">🎨</span><span>Style</span>
+        </div>
+        <div class="gt-nav-item" data-target="gt-media">
+            <span class="gt-nav-icon">🎵</span><span>Média</span>
+        </div>
+
+        <div class="gt-sidebar-footer">V10 · by Volt &amp; Tinso</div>
+    </aside>
+
+    <main class="gt-main">
+        <button class="gt-close" id="gt-closePanel" title="Fermer (Échap)">✕</button>
+        <span class="gt-hotkey-badge">CTRL + SHIFT + G</span>
+
+        <!-- ===================== DASHBOARD ===================== -->
+        <section id="gt-dashboard" class="gt-view active">
+            <div class="gt-section-header">
+                <div class="gt-section-title">Dashboard</div>
+                <div class="gt-section-subtitle">Contrôles principaux &amp; overlays</div>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">Overlays en direct</span></div>
+
+                <div class="gt-control-row">
+                    <div>
+                        <div class="gt-control-label">Speedrun Timer</div>
+                        <div class="gt-control-desc">Chrono précis au centième — déplaçable &amp; redimensionnable</div>
+                    </div>
+                    <label class="gt-switch"><input type="checkbox" id="gt-toggleTimerSwitch"><span class="gt-slider"></span></label>
+                </div>
+
+                <div style="margin: 10px 0 14px 0;">
+                    <div class="gt-control-desc" style="margin-bottom: 7px;">Touche d'activation du chrono (Ctrl = démarrer/pause, Ctrl+Shift = afficher/masquer) :</div>
+                    <div class="gt-hotkey-container">
+                        <button class="gt-key-btn gt-hotkey-btn active" data-key="Control">CTRL</button>
+                        <button class="gt-key-btn gt-hotkey-btn" data-key="Shift">SHIFT</button>
+                        <button class="gt-key-btn gt-hotkey-btn" data-key="Alt">ALT</button>
+                        <button class="gt-key-btn gt-hotkey-btn" data-key="Space">SPACE</button>
+                    </div>
+                    <input type="text" id="gt-customKeyInput" placeholder="Ou tapez une touche personnalisée..." style="margin-top: 8px;">
+                </div>
+
+                <div class="gt-control-row">
+                    <div>
+                        <div class="gt-control-label">FPS Counter</div>
+                        <div class="gt-control-desc">Affiche les images par seconde</div>
+                    </div>
+                    <label class="gt-switch"><input type="checkbox" id="gt-toggleFpsSwitch"><span class="gt-slider"></span></label>
+                </div>
+
+                <div class="gt-control-row">
+                    <div>
+                        <div class="gt-control-label">Affichage des touches</div>
+                        <div class="gt-control-desc">Visualisez vos inputs en direct</div>
+                    </div>
+                    <label class="gt-switch"><input type="checkbox" id="gt-toggleKeypressSwitch"><span class="gt-slider"></span></label>
+                </div>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">Enregistrement 1080p · 60 FPS</span></div>
+                <button class="gt-btn gt-rec-idle" id="gt-recBtn"><span>🎬</span> <span id="gt-recBtnLabel">Lancer l'enregistrement</span></button>
+                <div class="gt-note">Captage de l'écran en WebM — le fichier se télécharge automatiquement à l'arrêt.</div>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">Résolution forcée</span></div>
+                <div class="gt-grid-2">
+                    <select id="gt-resolutionSelect">
+                        <option value="608x1080">608×1080 (Vertical)</option>
+                        <option value="890x1080">890×1080 (Large)</option>
+                        <option value="custom">Personnalisée</option>
+                    </select>
+                    <button class="gt-btn gt-primary" id="gt-activateResolution">Forcer</button>
+                </div>
+
+                <div id="gt-customResInputs" style="display:none; margin-top:10px;">
+                    <div class="gt-grid-2" style="gap:8px;">
+                        <input type="number" id="gt-customWidth" placeholder="Largeur (px)" min="320" max="3840">
+                        <input type="number" id="gt-customHeight" placeholder="Hauteur (px)" min="240" max="2160">
+                    </div>
+                </div>
+
+                <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #a1a1aa; cursor: pointer;">
+                        <input type="checkbox" id="gt-blackBarsToggle" checked> Bandes noires
+                    </label>
+                    <input type="color" id="gt-barsColorPicker" value="#000000" style="width:48px; height:28px;">
+                    <button class="gt-btn gt-mini" id="gt-deactivateResolution" style="width: auto;">Réinitialiser</button>
+                </div>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">Adblock</span></div>
+                <div class="gt-control-row">
+                    <div>
+                        <div class="gt-control-label">Bloqueur de publicités</div>
+                        <div class="gt-control-desc">Pop-ups, bannières &amp; scripts pubs (désactivé par défaut)</div>
+                    </div>
+                    <label class="gt-switch"><input type="checkbox" id="gt-adblockSwitch"><span class="gt-slider"></span></label>
+                </div>
+                <div class="gt-stats">
+                    <div class="gt-stat"><b id="gt-adStatSession">0</b><span>Cette session</span></div>
+                    <div class="gt-stat"><b id="gt-adStatTotal">0</b><span>Total</span></div>
+                </div>
+                <button class="gt-btn gt-mini" id="gt-adResetBtn" style="margin-top: 10px;">Réinitialiser les stats</button>
+            </div>
+        </section>
+
+        <!-- ===================== OUTILS JEU ===================== -->
+        <section id="gt-gametools" class="gt-view">
+            <div class="gt-section-header">
+                <div class="gt-section-title">Outils Jeu</div>
+                <div class="gt-section-subtitle">Sauvegardes, cartes &amp; contrôles</div>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">Gestionnaire de sauvegarde</span></div>
+                <div class="gt-grid-2">
+                    <button class="gt-btn" id="gt-backup"><span>⬇️</span> Backup</button>
+                    <button class="gt-btn" id="gt-restore"><span>⬆️</span> Restore</button>
+                    <button class="gt-btn gt-primary" id="gt-save100"><span>🔓</span> Unlock All</button>
+                    <button class="gt-btn gt-danger" id="gt-cleanData"><span>🗑️</span> Reset Data</button>
+                </div>
+                <div class="gt-note">Backup exporte la sauvegarde du jeu (localStorage + IndexedDB) en fichier .bin.</div>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">Sélecteur de carte (versions précédentes)</span></div>
+                <div class="gt-scroll-list">
+                    <a class="gt-btn gt-mini gt-city-link" data-url="https://yell0wsuit.page/assets/games/subway-surfers-unity/index.html">🌉 San Francisco</a>
+                    <a class="gt-btn gt-mini gt-city-link" data-url="https://yell0wsuit.page/assets/games/subway-surfers-unity/winterholiday.html">❄️ Winter Holiday</a>
+                    <a class="gt-btn gt-mini gt-city-link" data-url="https://yell0wsuit.page/assets/games/subway-surfers-unity/monaco.html">🏎️ Monaco</a>
+                    <a class="gt-btn gt-mini gt-city-link" data-url="https://yell0wsuit.page/assets/games/subway-surfers-unity/zurich.html">🏔️ Zurich</a>
+                    <a class="gt-btn gt-mini gt-city-link" data-url="https://yell0wsuit.page/assets/games/subway-surfers-unity/london.html">💂🏼 London</a>
+                    <a class="gt-btn gt-mini gt-city-link" data-url="https://yell0wsuit.page/assets/games/subway-surfers-unity/houston.html">🤠 Houston</a>
+                    <a class="gt-btn gt-mini gt-city-link" data-url="https://yell0wsuit.page/assets/games/subway-surfers-unity/havana.html">🍹 Havana</a>
+                    <a class="gt-btn gt-mini gt-city-link" data-url="https://yell0wsuit.page/assets/games/subway-surfers-unity/berlin.html">🦅 Berlin</a>
+                    <a class="gt-btn gt-mini gt-city-link" data-url="https://yell0wsuit.page/assets/games/subway-surfers-unity/beijing.html">🏯 Beijing</a>
+                </div>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">ZQSD / WASD</span></div>
+                <div class="gt-control-row">
+                    <div>
+                        <div class="gt-control-label">Redirection des touches</div>
+                        <div class="gt-control-desc">Z/Q/S/D et W/A/S/D → flèches (compatible AZERTY)</div>
+                    </div>
+                    <label class="gt-switch"><input type="checkbox" id="gt-zqsdSwitch" checked><span class="gt-slider"></span></label>
+                </div>
+                <div class="gt-grid-4" style="margin-top: 10px;">
+                    <input type="text" id="gt-upKey" placeholder="Haut (Z)">
+                    <input type="text" id="gt-leftKey" placeholder="Gauche (Q)">
+                    <input type="text" id="gt-downKey" placeholder="Bas (S)">
+                    <input type="text" id="gt-rightKey" placeholder="Droite (D)">
+                </div>
+                <div class="gt-grid-2" style="margin-top: 10px;">
+                    <button class="gt-btn gt-primary" id="gt-saveZqsdKeys">Appliquer</button>
+                    <button class="gt-btn" id="gt-deactivateZqsd">Désactiver</button>
+                </div>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">⚡ Vitesse du jeu</span></div>
+                <div style="display: flex; align-items: center; gap: 14px;">
+                    <span style="font-size: 17px;">🚀</span>
+                    <input type="range" id="gt-gameSpeed" min="1" max="10" step="0.5" value="1" style="flex: 1;">
+                    <span id="gt-gameSpeedValue" style="font-weight: 700; width: 46px; text-align: right; color: #6366f1; font-size: 13px;">1×</span>
+                </div>
+                <div class="gt-presets" style="margin-top: 10px;">
+                    <button class="gt-btn gt-mini" data-speed="1">1×</button>
+                    <button class="gt-btn gt-mini" data-speed="1.5">1,5×</button>
+                    <button class="gt-btn gt-mini" data-speed="2">2×</button>
+                    <button class="gt-btn gt-mini" data-speed="3">3×</button>
+                    <button class="gt-btn gt-mini" data-speed="5">5×</button>
+                    <button class="gt-btn gt-mini" data-speed="10">10×</button>
+                </div>
+                <div class="gt-note">Accélère la logique du jeu (course, obstacles, boosts) — 1× = normal. Persiste après rechargement.</div>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">Triple clic rapide (boosts)</span></div>
+                <div class="gt-control-row">
+                    <div>
+                        <div class="gt-control-label">Activer le triple clic</div>
+                        <div class="gt-control-desc">Active 3 boosts rapidement (Subway Surfers)</div>
+                    </div>
+                    <label class="gt-switch"><input type="checkbox" id="gt-tripleClickToggle"><span class="gt-slider"></span></label>
+                </div>
+                <div style="margin-top: 10px;">
+                    <div class="gt-control-desc" style="margin-bottom: 5px;">Touche d'activation :</div>
+                    <input type="text" id="gt-tripleClickInput" placeholder="Cliquez ici et pressez une touche..." readonly style="cursor: pointer; text-align: center; font-weight: bold; color: #6366f1;">
+                </div>
+                <div class="gt-note">💡 Place ta souris sur le jeu et appuie sur la touche pour envoyer les 3 clics !</div>
+            </div>
+        </section>
+
+        <!-- ===================== CLASSEMENTS ===================== -->
+        <section id="gt-rankings" class="gt-view">
+            <div class="gt-section-header">
+                <div class="gt-section-title">Classements</div>
+                <div class="gt-section-subtitle">Speedrun &amp; records</div>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">Calculateur de rang</span></div>
+                <div class="gt-control-desc" style="margin-bottom: 8px;">Entrez un temps pour voir le rang correspondant.</div>
+                <input type="text" id="gt-timeInput" placeholder="Ex : 1h 13m 45s  ou  1:13:45">
+                <div id="gt-rankResult" style="margin-top: 12px; font-weight: bold; color: #6366f1; min-height: 1.2em;"></div>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">Mon meilleur temps (chrono)</span></div>
+                <div class="gt-record-time" id="gt-bestTime">—</div>
+                <div class="gt-record-sub" id="gt-bestRankSub">Terminez un run avec le chrono pour enregistrer un record.</div>
+                <div class="gt-grid-2" style="margin-top: 12px;">
+                    <div class="gt-rank-badge" id="gt-bestRankBadge" style="margin: 0; justify-content: center;">🏅 Unranked</div>
+                    <button class="gt-btn gt-danger gt-mini" id="gt-resetRecord" style="align-self: stretch;">Réinitialiser le record</button>
+                </div>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">World Records</span></div>
+                <a class="gt-btn" href="https://www.speedrun.com/subsurf?h=No_Coins-no-hoverboard-no-keys-web&x=n2y350ed-j84eeg2n.21gy6p81-onv47omn.81p9k88q" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">🏆 Voir le Leaderboard Speedrun.com</a>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">Top France</span></div>
+                <a href="https://github.com/youssefbeny/images/blob/main/image.png" target="_blank" rel="noopener noreferrer" style="display: block; overflow: hidden; border-radius: 10px; border: 1px solid #27272a;">
+                    <img src="https://github.com/youssefbeny/images/blob/main/image.png?raw=true" alt="Top France" style="width: 100%; display: block; opacity: 0.9; transition: 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
+                </a>
+            </div>
+        </section>
+
+        <!-- ===================== STYLE ===================== -->
+        <section id="gt-style" class="gt-view">
+            <div class="gt-section-header">
+                <div class="gt-section-title">Style</div>
+                <div class="gt-section-subtitle">Overlays, couleurs &amp; personnalisation</div>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">Overlay touches — disposition</span></div>
+                <div class="gt-hotkey-container" style="margin-bottom: 10px;">
+                    <button class="gt-key-btn gt-layout-btn active" data-layout="arrows">Arrows</button>
+                    <button class="gt-key-btn gt-layout-btn" data-layout="wasd">WASD</button>
+                    <button class="gt-key-btn gt-layout-btn" data-layout="zqsd">ZQSD</button>
+                </div>
+                <div class="gt-grid-3">
+                    <button class="gt-btn gt-mini gt-theme-btn" data-theme="default">Default</button>
+                    <button class="gt-btn gt-mini gt-theme-btn" data-theme="minimal">Minimal</button>
+                    <button class="gt-btn gt-mini gt-theme-btn" data-theme="block">Block</button>
+                    <button class="gt-btn gt-mini gt-theme-btn" data-theme="classic">Classic</button>
+                    <button class="gt-btn gt-mini gt-theme-btn" data-theme="retro">Retro</button>
+                    <button class="gt-btn gt-mini gt-theme-btn" data-theme="block-white">White</button>
+                </div>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">Couleurs du timer</span></div>
+                <div class="gt-grid-3">
+                    <div>
+                        <div class="gt-control-desc">En cours</div>
+                        <input type="color" id="gt-color-running" value="#ffffff">
+                    </div>
+                    <div>
+                        <div class="gt-control-desc">Pause</div>
+                        <input type="color" id="gt-color-paused" value="#ffffff">
+                    </div>
+                    <div>
+                        <div class="gt-control-desc">Arrêt</div>
+                        <input type="color" id="gt-color-stopped" value="#ffffff">
+                    </div>
+                </div>
+            </div>
+
+            <div class="gt-section-header" style="margin-top: 20px;">
+                <div class="gt-section-title" style="font-size: 16px;">Images de fond</div>
+                <div class="gt-section-subtitle">Une image unique pour chaque outil</div>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">Timer — fond</span></div>
+                <div class="gt-upload-row">
+                    <div id="gt-preview-timer" class="gt-preview-box"></div>
+                    <button class="gt-btn gt-mini gt-upload-btn" id="gt-btn-upload-timer">Choisir image</button>
+                    <button class="gt-btn gt-mini gt-danger" id="gt-reset-timer" style="width: 34px;">✕</button>
+                </div>
+                <input type="file" id="gt-file-timer" accept="image/*" hidden>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">FPS — fond</span></div>
+                <div class="gt-upload-row">
+                    <div id="gt-preview-fps" class="gt-preview-box"></div>
+                    <button class="gt-btn gt-mini gt-upload-btn" id="gt-btn-upload-fps">Choisir image</button>
+                    <button class="gt-btn gt-mini gt-danger" id="gt-reset-fps" style="width: 34px;">✕</button>
+                </div>
+                <input type="file" id="gt-file-fps" accept="image/*" hidden>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">Touches — fond</span></div>
+                <div class="gt-upload-row">
+                    <div id="gt-preview-keys" class="gt-preview-box"></div>
+                    <button class="gt-btn gt-mini gt-upload-btn" id="gt-btn-upload-keys">Image globale</button>
+                    <button class="gt-btn gt-mini gt-upload-btn" id="gt-btn-upload-keys-active">Image active</button>
+                    <button class="gt-btn gt-mini gt-danger" id="gt-reset-keys" style="width: 34px;">✕</button>
+                </div>
+                <input type="file" id="gt-file-keys" accept="image/*" hidden>
+                <input type="file" id="gt-file-keys-active" accept="image/*" hidden>
+            </div>
+
+            <div class="gt-section-header" style="margin-top: 20px;">
+                <div class="gt-section-title" style="font-size: 16px;">Personnalisation avancée</div>
+                <div class="gt-section-subtitle">Arrondis, couleurs, polices &amp; ombres</div>
+            </div>
+
+            <!-- TIMER -->
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">⏱ Timer</span></div>
+                <div class="gt-grid-2">
+                    <div>
+                        <div class="gt-control-desc">Fond</div>
+                        <input type="color" id="gt-timer-bg-color" value="#000000">
+                    </div>
+                    <div>
+                        <div class="gt-control-desc">Texte</div>
+                        <input type="color" id="gt-timer-text-color" value="#ffffff">
+                    </div>
+                </div>
+                <div class="gt-style-label"><span>Arrondi</span> <span id="gt-val-timer-radius">0px</span></div>
+                <input type="range" id="gt-timer-radius" min="0" max="30" value="0">
+                <div class="gt-style-label"><span>Opacité</span> <span id="gt-val-timer-opacity">100%</span></div>
+                <input type="range" id="gt-timer-opacity" min="10" max="100" value="100">
+                <div class="gt-style-label"><span>Taille police</span> <span id="gt-val-timer-font">100%</span></div>
+                <input type="range" id="gt-timer-font-scale" min="50" max="200" value="100">
+                <div class="gt-style-label"><span>Épaisseur bordure</span> <span id="gt-val-timer-border">0px</span></div>
+                <input type="range" id="gt-timer-border-width" min="0" max="10" value="0">
+                <div class="gt-grid-2" style="margin-top: 10px;">
+                    <div>
+                        <div class="gt-control-desc">Couleur bordure</div>
+                        <input type="color" id="gt-timer-border-color" value="#6366f1">
+                    </div>
+                    <div>
+                        <div class="gt-control-desc">Police</div>
+                        <select id="gt-timer-font-family">
+                            <option value="'Calibri', 'Segoe UI', sans-serif">Standard</option>
+                            <option value="'Courier New', monospace">Rétro / Code</option>
+                            <option value="'Arial Black', sans-serif">Bold</option>
+                            <option value="'Georgia', serif">Serif</option>
+                            <option value="'Impact', sans-serif">Impact</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="gt-style-label"><span>Ombre portée</span> <span id="gt-val-timer-shadow">0px</span></div>
+                <input type="range" id="gt-timer-shadow" min="0" max="30" value="0">
+            </div>
+
+            <!-- FPS -->
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">📈 FPS Counter</span></div>
+                <div class="gt-grid-2">
+                    <div>
+                        <div class="gt-control-desc">Fond</div>
+                        <input type="color" id="gt-fps-bg-color" value="#000000">
+                    </div>
+                    <div>
+                        <div class="gt-control-desc">Texte</div>
+                        <input type="color" id="gt-fps-text-color" value="#ffffff">
+                    </div>
+                </div>
+                <div class="gt-style-label"><span>Arrondi</span> <span id="gt-val-fps-radius">4px</span></div>
+                <input type="range" id="gt-fps-radius" min="0" max="30" value="4">
+                <div class="gt-style-label"><span>Opacité</span> <span id="gt-val-fps-opacity">100%</span></div>
+                <input type="range" id="gt-fps-opacity" min="10" max="100" value="100">
+                <div class="gt-style-label"><span>Taille police</span> <span id="gt-val-fps-font">100%</span></div>
+                <input type="range" id="gt-fps-font-scale" min="50" max="200" value="100">
+                <div class="gt-style-label"><span>Épaisseur bordure</span> <span id="gt-val-fps-border">0px</span></div>
+                <input type="range" id="gt-fps-border-width" min="0" max="10" value="0">
+                <div class="gt-grid-2" style="margin-top: 10px;">
+                    <div>
+                        <div class="gt-control-desc">Couleur bordure</div>
+                        <input type="color" id="gt-fps-border-color" value="#10b981">
+                    </div>
+                    <div>
+                        <div class="gt-control-desc">Police</div>
+                        <select id="gt-fps-font-family">
+                            <option value="'Segoe UI', sans-serif">Standard</option>
+                            <option value="'Courier New', monospace">Rétro / Code</option>
+                            <option value="'Arial Black', sans-serif">Bold</option>
+                            <option value="'Georgia', serif">Serif</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="gt-style-label"><span>Ombre portée</span> <span id="gt-val-fps-shadow">0px</span></div>
+                <input type="range" id="gt-fps-shadow" min="0" max="30" value="0">
+            </div>
+
+            <!-- TOUCHES -->
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">⌨️ Affichage touches</span></div>
+                <div class="gt-grid-2">
+                    <div>
+                        <div class="gt-control-desc">Fond des touches</div>
+                        <input type="color" id="gt-keys-bg-color" value="#000000">
+                    </div>
+                    <div>
+                        <div class="gt-control-desc">Texte</div>
+                        <input type="color" id="gt-keys-text-color" value="#ffffff">
+                    </div>
+                </div>
+                <div class="gt-grid-2" style="margin-top: 10px;">
+                    <div>
+                        <div class="gt-control-desc">Fond touche active</div>
+                        <input type="color" id="gt-keys-active-bg-color" value="#4bc277">
+                    </div>
+                    <div>
+                        <div class="gt-control-desc">Texte actif</div>
+                        <input type="color" id="gt-keys-active-text-color" value="#ffffff">
+                    </div>
+                </div>
+                <div class="gt-grid-2" style="margin-top: 10px;">
+                    <div>
+                        <div class="gt-control-desc">Bordure active</div>
+                        <input type="color" id="gt-keys-active-color" value="#4bc277">
+                    </div>
+                    <div>
+                        <div class="gt-control-desc">Bordure</div>
+                        <input type="color" id="gt-keys-border-color" value="#3d3d3d">
+                    </div>
+                </div>
+                <div class="gt-style-label"><span>Arrondi des touches</span> <span id="gt-val-keys-radius">12px</span></div>
+                <input type="range" id="gt-keys-radius" min="0" max="30" value="12">
+                <div class="gt-style-label"><span>Opacité</span> <span id="gt-val-keys-opacity">100%</span></div>
+                <input type="range" id="gt-keys-opacity" min="10" max="100" value="100">
+                <div class="gt-style-label"><span>Taille des touches</span> <span id="gt-val-keys-size">100%</span></div>
+                <input type="range" id="gt-keys-size-scale" min="60" max="160" value="100">
+                <div class="gt-style-label"><span>Épaisseur bordure</span> <span id="gt-val-keys-border">2px</span></div>
+                <input type="range" id="gt-keys-border-width" min="0" max="10" value="2">
+                <div class="gt-style-label"><span>Ombre portée</span> <span id="gt-val-keys-shadow">6px</span></div>
+                <input type="range" id="gt-keys-shadow" min="0" max="30" value="6">
+                <div class="gt-style-label"><span>Espacement</span> <span id="gt-val-keys-gap">10px</span></div>
+                <input type="range" id="gt-keys-gap" min="0" max="30" value="10">
+            </div>
+
+            <button class="gt-btn gt-danger" id="gt-resetAllCustom" style="width:100%; margin-top:4px;">↺ Réinitialiser toute la customisation</button>
+        </section>
+
+        <!-- ===================== MÉDIA ===================== -->
+        <section id="gt-media" class="gt-view">
+            <div class="gt-section-header">
+                <div class="gt-section-title">Média</div>
+                <div class="gt-section-subtitle">Audio &amp; musique</div>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">Volume global du jeu</span></div>
+                <div style="display: flex; align-items: center; gap: 14px;">
+                    <span style="font-size: 17px;">🔊</span>
+                    <input type="range" id="gt-volumeSlider" min="0" max="100" value="100" style="flex: 1;">
+                    <span id="gt-volumeValue" style="font-weight: 700; width: 46px; text-align: right; color: #6366f1; font-size: 13px;">100%</span>
+                </div>
+                <div class="gt-note">Contrôle l'audio Unity (WebAudio) — fonctionne aussi avec les vidéos de la page.</div>
+            </div>
+
+            <div class="gt-card">
+                <div class="gt-card-header"><span class="gt-card-title">Lecteur SoundCloud</span></div>
+                <input type="text" id="gt-soundcloudUrl" placeholder="URL de la playlist..." style="margin-bottom: 10px;">
+                <div class="gt-grid-2">
+                    <button class="gt-btn gt-primary" id="gt-loadSoundcloud">▶ Lancer le player</button>
+                    <button class="gt-btn" id="gt-stopSoundcloud">⏹ Arrêter</button>
+                </div>
+                <div id="gt-sc-container"></div>
+                <div class="gt-sc-controls" id="gt-scControls" style="display: none;">
+                    <button class="gt-btn gt-mini" id="gt-scPlayBtn" style="width: auto;">⏸</button>
+                    <span style="font-size: 14px;">🎵</span>
+                    <input type="range" id="gt-scVolumeSlider" min="0" max="100" value="100">
+                    <span id="gt-scVolumeValue" style="font-weight: 700; width: 42px; text-align: right; color: #6366f1; font-size: 12px;">100%</span>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="gt-toast"></div>
